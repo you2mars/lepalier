@@ -307,7 +307,7 @@ async def test_consommer__message_illisible__quarantaine_immediate(fabrique: ses
 @pytest.fixture(scope="module")
 def url_nats() -> Iterator[str]:
     conteneur = (
-        DockerContainer("nats:2-alpine")
+        DockerContainer("nats:2.15.3-alpine")
         .with_command("-js")
         .with_exposed_ports(4222)
         .waiting_for(LogMessageWaitStrategy("Server is ready"))

@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
+        with: { version: "0.13.13" }
       - name: Contrats (même environnement qu'en local, formats date-time compris)
         run: make contracts
   audit:
@@ -19,8 +20,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
+        with: { version: "0.13.13" }
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: "22.23.5" }
       - name: Dépendances Python (pip-audit) et du front (npm audit) ; échec sur une vulnérabilité haute, critique ou inconnue
         run: make audit
   commun:
@@ -31,6 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
+        with: { version: "0.13.13" }
       - name: Dépendances (Python de .python-version, versions de uv.lock)
         run: uv sync --locked
       - name: Lint
@@ -48,6 +51,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
+        with: { version: "0.13.13" }
       - name: Lint du gabarit, typage et tests d'un service généré (PostgreSQL 16 par Testcontainers)
         run: make test-gabarit
   services:
@@ -63,6 +67,7 @@ jobs:
         id: present
         run: echo "ok=$([ -d services/${{ matrix.service }} ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
       - uses: astral-sh/setup-uv@v3
+        with: { version: "0.13.13" }
         if: steps.present.outputs.ok == 'true'
       - name: Dépendances
         if: steps.present.outputs.ok == 'true'
@@ -81,7 +86,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: "22.23.5" }
       - name: Front présent ?
         id: present
         run: echo "ok=$([ -f front/package.json ] && echo true || echo false)" >> "$GITHUB_OUTPUT"

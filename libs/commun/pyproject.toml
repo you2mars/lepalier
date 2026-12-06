@@ -49,3 +49,7 @@ markers = ["integration: nécessite Docker (PostgreSQL, NATS via Testcontainers)
 python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
+
+[tool.uv]
+# même uv partout : poste, CI (setup-uv) et image app-base
+required-version = "==0.13.13"

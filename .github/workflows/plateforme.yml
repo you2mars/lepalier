@@ -26,8 +26,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v3
+        with: { version: "0.13.13" }
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: "22.23.5" }
       - name: Dépendances du front (Playwright les lit dans le dépôt monté)
         run: cd front && npm ci
       - name: Dossier des résultats Playwright (traces et captures, gardés en cas d'échec)

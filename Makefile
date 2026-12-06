@@ -9,7 +9,7 @@ ENV_FICHIER ?= .env
 DEPOT_GIT ?= .
 COMPOSE_DEV := docker compose -f compose.dev.yml
 # Toutes les cibles sont des commandes : sans .PHONY, `make contracts` ne fait rien car le dossier contracts/ existe
-.PHONY: help doctor dev-up dev-down dev-reinitialiser dev-certs dev-secrets logs test lint typecheck contracts docs-check migrate new-service test-gabarit test-plateforme images audit hooks recette recette-essais-echoues tick ci
+.PHONY: help doctor installer dev-up dev-down dev-reinitialiser dev-certs dev-secrets logs test lint typecheck contracts docs-check migrate new-service test-gabarit test-plateforme images audit hooks recette recette-essais-echoues tick ci
 
 help: ## Liste des cibles
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN{FS=":.*?## "}{printf "  \033[36m%-16s\033[0m %s\n",$$1,$$2}'
@@ -19,6 +19,11 @@ doctor: ## Vérifie l'outillage local (docker, uv, node, gh, claude, jq) et inst
 	@python3 -c "import jsonschema, yaml" 2>/dev/null && echo "ok   jsonschema + pyyaml" || echo "MANQUE python3-jsonschema python3-yaml (sudo apt install -y python3-jsonschema python3-yaml)"
 	@docker compose version
 	@$(MAKE) --no-print-directory hooks
+
+installer: ## Installe les dépendances de chaque projet comme la CI (uv sync --locked, extras compris ; npm ci)
+	cd libs/commun && uv sync --locked --all-extras
+	@set -e; for s in $(SERVICES); do if [ -f services/$$s/pyproject.toml ]; then (cd services/$$s && uv sync --locked --all-extras); fi; done
+	@if [ -f front/package.json ]; then cd front && npm ci; fi
 
 hooks: ## Installe le hook Git qui refuse tout push direct sur main (règle 9 de CLAUDE.md)
 	@cible="$(CURDIR)/scripts/git-hooks/pre-push"; hooks="$$(git -C $(DEPOT_GIT) rev-parse --absolute-git-dir)/hooks"; lien="$$hooks/pre-push"; \
@@ -111,8 +116,12 @@ tick: ## Planificateur quotidien de tous les services démarrés (recette) : mak
 	@for s in $(SERVICES); do if $(COMPOSE_DEV) ps --services --status running | grep -qx "$$s"; then $(COMPOSE_DEV) exec -T $$s python -m app.scheduler tick $(if $(JOUR),--jour $(JOUR)) || exit 1; fi; done
 
 images: ## Construit en local app-base, l'image de chaque service présent et celle du front (ghcr.io/you2mars/<nom>:dev)
-	docker build -t ghcr.io/you2mars/app-base:latest -f deploy/docker/app-base.Dockerfile .
-	@for s in $(SERVICES); do if [ -d services/$$s ]; then docker build -t ghcr.io/you2mars/$$s:dev -f services/$$s/Dockerfile . || exit 1; fi; done
+	docker build -t ghcr.io/you2mars/app-base:latest -t lepalier.invalid/app-base:local -f deploy/docker/app-base.Dockerfile .
+	@# BuildKit résout app-base:latest sur GHCR (image de main) avant l'image locale : les services partent donc de
+	@# l'app-base construite ci-dessus, sous un nom qu'aucun registre ne peut servir (domaine .invalid)
+	@for s in $(SERVICES); do if [ -d services/$$s ]; then docker build \
+	  --build-context ghcr.io/you2mars/app-base:latest=docker-image://lepalier.invalid/app-base:local \
+	  -t ghcr.io/you2mars/$$s:dev -f services/$$s/Dockerfile . || exit 1; fi; done
 	@if [ -f front/package.json ]; then docker build -t ghcr.io/you2mars/front:dev -f front/Dockerfile .; fi
 
 test-plateforme: images front/node_modules/.package-lock.json ## Essai réel des images, de Compose et de nginx (Docker requis ; plusieurs minutes)

@@ -1,4 +1,4 @@
-"""deploy/postgres/init-databases.sh (TEC-DAT-03), exécuté par une vraie image postgres:16. Docker requis."""
+"""deploy/postgres/init-databases.sh (TEC-DAT-03), exécuté par l'image postgres:16.16. Docker requis."""
 
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ BASES = [
 @pytest.fixture(scope="module")
 def url_admin() -> Iterator[str]:
     conteneur = PostgresContainer(
-        "postgres:16", username="admin", password="mdp-admin-essai", driver="psycopg"
+        "postgres:16.16", username="admin", password="mdp-admin-essai", driver="psycopg"
     )
     conteneur.with_volume_mapping(str(SCRIPT), "/docker-entrypoint-initdb.d/10-init-databases.sh", "ro")
     with conteneur as pg:

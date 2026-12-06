@@ -26,7 +26,7 @@ EFFET = Table("effet", METADATA, Column("id", UUID(as_uuid=True), primary_key=Tr
 
 @pytest.fixture(scope="session")
 def moteur() -> Iterator[Engine]:
-    with PostgresContainer("postgres:16", driver="psycopg") as pg:
+    with PostgresContainer("postgres:16.16", driver="psycopg") as pg:
         engine = create_engine(pg.get_connection_url())
         METADATA.create_all(engine)
         yield engine
