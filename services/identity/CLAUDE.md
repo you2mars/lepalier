@@ -1,7 +1,13 @@
 # Service identity
 
 ## Responsabilité
-(À compléter depuis SPEC_TECHNIQUE § 2 : ce que le service possède, publie, consomme.)
+État à la fin du lot 0 (6 décembre 2026) ; à mettre à jour au lot 0 bis (espaces, ADR 0008).
+- Possède : comptes (`utilisateur`), sessions, appareils connus, secret TOTP (chiffré, ADR 0007), codes de secours, invitations, liens de réinitialisation, tentatives de connexion ; rôles `gerant`, `associe`, `operateur` (`contracts/enums.json`).
+- Publie : `utilisateur.cree`, `utilisateur.role_change`, `utilisateur.suspendu`, `utilisateur.reactive` (v1, `contracts/events/utilisateur/`), jamais d'adresse e-mail ni de secret dans le payload.
+- Consomme : rien (aucun consommateur NATS, pas de dossier `app/consumers/`).
+- Vérifie l'identité pour nginx (`GET /auth/verify`, `auth_request`, cache de 10 s par session) et signe les en-têtes `X-User-Id`, `X-Role`, `X-Auth-Exp`, `X-Auth-Sig`.
+- Envoie les 7 e-mails de compte par SMTP (`app/courriels/`, textes validés mot pour mot par `tests/test_courriels.py`).
+- Textes affichés : `contracts/libelles/identity.json`, partagés avec le front, lus par `message("groupe.nom")` (`app/libelles.py`).
 
 ## Arborescence
 - `app/api/` routes FastAPI (`/api/identity/…` côté nginx, `/internal/…` réseau interne)
@@ -21,7 +27,18 @@
 Exécutées avec le rôle propriétaire (`APP_MIGRATION_DATABASE_URL`, `make migrate SVC=identity`), jamais avec le rôle applicatif. Toute nouvelle table reçoit ses droits dans la migration qui la crée : `accorder([...], "lecture_ecriture")` ou `accorder([...], "ajout_seul")` pour une table immuable. Le DDL est écrit à la main ; `tests/test_migrations.py` vérifie qu'il correspond aux tables déclarées.
 
 ## Tables maîtres / copies locales
-(§ 4.1) — Événements publiés / consommés (§ 2) — Jobs (§ 6.1) — Routes (§ 10.1)
+- Tables maîtres (`app/models/identity.py`, migration 0003 et suivantes) : `utilisateur`, `appareil`, `session`, `code_secours`, `invitation`, `reinitialisation`, `tentative_connexion` ; tables du socle : `outbox`, `inbox`, `journal`, `job`, `idempotence`, `etat_worker`. Aucune copie locale `ref_*`.
+- Journal : actions `utilisateur.*` (invitation, activation, rôle, suspension, réactivation, réinitialisations) ; seuls les 4 faits ci-dessus partent sur le bus.
+
+## Jobs
+- E-mails (`app/jobs/courriels.py`) : `courriel.invitation`, `courriel.acces_reinitialise`, `courriel.reinitialisation`, `courriel.mot_de_passe_change`, `courriel.nouvel_appareil`, `courriel.alerte_echecs`, `courriel.alerte_compte_suspendu`. Payload limité à des identifiants et des instants ; le jeton d'un lien est créé dans le job, dans la transaction qui l'envoie.
+- Purges quotidiennes (`app/jobs/purges.py`, planifiées à 04:00 Europe/Paris, `make tick`) : `purge.sessions`, `purge.tentatives`, `purge.idempotence`, `purge.jobs`, `purge.outbox`.
+
+## Routes
+- `/auth` (public, limite de débit nginx sur `/api/identity/auth/`) : `POST connexion`, `POST code`, `POST deconnexion`, `GET verify` (nginx seul), `GET etat-session`, `POST activation/debut`, `POST activation/fin`, `POST reinitialisation/demande`, `POST reinitialisation/fin`.
+- `/moi` (`GET`) : la personne connectée, lue par le BFF.
+- `/utilisateurs` (gérant seul, `exiger_role("gerant")`) : `GET` liste, `GET /{id}`, `PATCH /{id}` (rôle, suspension, réactivation), `POST inviter`, `POST /{id}/renvoyer-invitation`, `POST /{id}/annuler-invitation`, `POST /{id}/reinitialiser-acces`.
+- Commande locale sur le serveur (`python -m app.admin`) : `creer-gerant`, `reinitialiser-acces` ; le lien s'affiche une seule fois dans le terminal.
 
 ## Commandes
 `make test SVC=identity` · `make migrate SVC=identity` · `make logs SVC=identity`
