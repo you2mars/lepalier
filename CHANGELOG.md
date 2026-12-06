@@ -24,3 +24,6 @@
 - Revue UX des écrans (8 octobre 2026) : bloquant B1, majeurs M1 à M6 ; constats (4) bouton désactivé sous le contraste AA, (5) page introuvable hors du cadre connecté, (14) « Retour à la connexion » absent de Choisir un nouveau mot de passe, (18) formulaire envoyé avant la prise en main de la page (téléphone lent).
 - Vérification d'identité en échec (base arrêtée) : réponse JSON au format commun au lieu de la page HTML 500 de nginx.
 - Les échecs de lint, de typage et de recette ne sont plus masqués par une commande en bout de chaîne.
+
+### Sécurité
+- Dépendances Python (`libs/commun`, `services/identity`) : certifi 2026.7.22 → 2026.11.20 (PYSEC-2026-4320) ; opentelemetry-api et opentelemetry-sdk 1.45.0 → 1.46.1, opentelemetry-semantic-conventions 0.66b0 → 0.67b1, montés ensemble (CVE-2026-114603, CVE-2026-126360).
