@@ -27,3 +27,4 @@
 
 ### Sécurité
 - Dépendances Python (`libs/commun`, `services/identity`) : certifi 2026.7.22 → 2026.11.20 (PYSEC-2026-4320) ; opentelemetry-api et opentelemetry-sdk 1.45.0 → 1.46.1, opentelemetry-semantic-conventions 0.66b0 → 0.67b1, montés ensemble (CVE-2026-114603, CVE-2026-126360).
+- Dépendances du front : next 15.5.27 → 15.5.29 (GHSA-2464-fhr4-w9xw, GHSA-p3m5-59mp-jv5r, GHSA-7qx7-33qx-rqx2, GHSA-f3mh-rxg3-f5g2, GHSA-pc58-hwjq-p385) ; cross-spawn 7.0.6 → 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh, GHSA-w3gc-668g-rf8f) ; undici 8.11.2 → 8.14.1 (GHSA-4qv8-2p9j-2685, GHSA-f72v-6w45-q472, GHSA-xjj6-f33q-929c, GHSA-4w7w-5xrc-9h26, GHSA-2m5v-pch6-74hx, GHSA-qrxm-fqhp-jwvm, GHSA-9fm3-97px-rjf6, GHSA-55wc-3pg8-jfw6) ; zod 4.6.5 → 4.6.7 (GHSA-mrhx-c7xc-m3w5).
