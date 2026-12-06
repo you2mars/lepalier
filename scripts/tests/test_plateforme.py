@@ -39,8 +39,8 @@ pytestmark = pytest.mark.skipif(
 IMAGE_IDENTITY = "ghcr.io/you2mars/identity:dev"
 # navigateurs et bibliothèques système de Playwright, même version que @playwright/test (front/package.json)
 IMAGE_PLAYWRIGHT = (
-    "mcr.microsoft.com/playwright:v1.63.0-noble"
-    "@sha256:eff16c30e6f3f4af0a03fa4b706120d5e9b0891c344a27d64559aff5900a4a27"
+    "mcr.microsoft.com/playwright:v1.65.2-noble"
+    "@sha256:d25b33f3d4d72b7cdc149823ebe8ced8df5d9cd2ceb543cfc92e1bfac071d2e5"
 )
 RACINE = Path(__file__).resolve().parents[2]
 
