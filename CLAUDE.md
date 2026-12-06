@@ -39,7 +39,8 @@ associés, opérateur — dont des personnes peu à l'aise avec l'informatique.
 - Livraison : GitHub privé, images dans GHCR, runner auto-hébergé sur le VPS en mode pull, jamais de SSH entrant depuis la CI, ADR 0004.
 - Front : Next.js 15 en BFF. Services : Python 3.12, FastAPI, SQLAlchemy 2, Alembic.
 - Second facteur : TOTP en v1.
-- Décisions encore ouvertes (poser la question à Youssef, ne pas trancher seul) : bannissement (CrowdSec ou fail2ban), WAF, certificats DNS-01 ou HTTP-01, seconde cible de sauvegarde, collecteur PISTE, résumé de veille par modèle local, offre La Poste v2, environnement de préproduction (second VPS Hetzner temporaire ou VM Proxmox, décision n° 15 de SPEC_TECHNIQUE § 14, à trancher avant le lot 2).
+- Plateforme ouverte au public, isolement par espace (RLS forcée), rôle de plateforme exploitant sans accès aux données métier, ADR 0008.
+- Décisions encore ouvertes (poser la question à Youssef, ne pas trancher seul) : bannissement (CrowdSec ou fail2ban), WAF, certificats DNS-01 ou HTTP-01, seconde cible de sauvegarde, collecteur PISTE, résumé de veille par modèle local, offre La Poste v2, environnement de préproduction (second VPS Hetzner temporaire ou VM Proxmox, décision n° 15 de SPEC_TECHNIQUE § 14, à trancher avant le lot 2), abonnements et paiement (ADR 0009, dont l'accès offert), signature électronique (ADR 0010), exploitation publique dont le déverrouillage LUKS (ADR 0011), migration vers Next.js 16 (ADR à venir, avant le 31 janvier 2027), visibilité du dépôt.
 - Toute proposition qui contredit une décision figée passe par une question à Youssef puis un nouvel ADR dans docs/ADR/, jamais par un choix silencieux.
 
 ## Règles absolues
