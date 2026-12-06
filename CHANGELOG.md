@@ -9,6 +9,7 @@
 ### Modifié
 - Dépendances Python, correctifs et mineures (étape 0.4a, aucune faille connue) : alembic 1.20.1, anyio 4.16.0, argon2-cffi-bindings 26.2.0, coverage 7.18.0, hypothesis 6.170.29, mypy 2.4.1, nats-py 2.17.0, psycopg 3.3.9, pydantic 2.14.4 (pydantic-core 2.50.5), pydantic-settings 2.16.4, pytest 9.2.0, pytest-asyncio 1.5.0, pyyaml 6.0.4, sqlalchemy 2.1.10, uuid-utils 1.3.0, websockets 17.4 et dépendances indirectes.
 - FastAPI 0.142.2 → 0.165.2 et Starlette 1.7.0 → 1.10.0 (étape 0.4b) : plus d'avertissement de dépréciation d'`opentelemetry._logs` ; aucun changement cassant de ces versions ne touche notre code.
+- cryptography 50.0.2 → 51.0.1 dans identity (étape 0.4c) : notre usage (AES-GCM `encrypt`/`decrypt`) n'est pas touché ; les HMAC viennent de la bibliothèque standard.
 
 ## [Non publié] — lot 0 « Plateforme » (branche `lot/0-front`, PR n° 8)
 
