@@ -4,6 +4,7 @@
 
 ### Sécurité
 - Images et outils en versions exactes (étape 0.2) : nginx 1.27.5 → 1.30.8 (branche 1.27 en fin de vie, dont CVE-2026-132779), postgres 16.15 → 16.16 (43 CVE), nats 2.15.0 → 2.15.3 (CVE-2026-111943), mailpit 1.31.4 → 1.34.1 (GHSA-v887-64wg-qqc9), Python 3.12.15 (bookworm) → 3.12.16 (trixie), Node 22.23.3 → 22.23.5, uv 0.12.23 → 0.13.13 imposé partout (`required-version`, CI) ; `make installer` ; `make images` construit les services sur l'app-base locale et non plus sur celle de GHCR.
+- GitHub Actions à leur dernière version majeure, épinglées par empreinte de commit (étape 0.3) : actions/checkout v4 → v7.0.1, astral-sh/setup-uv v3 → v10.4.2, actions/setup-node v4 → v7.2.0, docker/login-action v3 → v4.8.0, docker/build-push-action v6 → v7.4.0, actions/upload-artifact v4 → v7.0.2 ; plus aucune action sur Node 20.
 
 ## [Non publié] — lot 0 « Plateforme » (branche `lot/0-front`, PR n° 8)
 
