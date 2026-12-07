@@ -56,7 +56,7 @@ def creer_base(admin: Engine, nom: str, url_admin: str) -> BaseEssai:
 @pytest.fixture(scope="session")
 def serveur() -> Iterator[tuple[Engine, str]]:
     with PostgresContainer(
-        "postgres:16", username="proprietaire", password="mdp-essai", driver="psycopg"
+        "postgres:16.16", username="proprietaire", password="mdp-essai", driver="psycopg"
     ) as pg:
         url_admin = pg.get_connection_url()
         admin = create_engine(url_admin)

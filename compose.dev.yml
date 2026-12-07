@@ -23,7 +23,7 @@ secrets:
 
 services:
   postgres:
-    image: postgres:16
+    image: postgres:16.16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
     environment:
       # dev seulement, port publié sur 127.0.0.1 (décision du 6 octobre 2026) ; secret en production (lot 2)
       POSTGRES_USER: admin
@@ -36,14 +36,14 @@ services:
     ports: ["127.0.0.1:${LEPALIER_PORT_POSTGRES:-5432}:5432"]
     healthcheck: { test: ["CMD-SHELL", "pg_isready -U admin"], interval: 5s, timeout: 3s, retries: 20 }
   nats:
-    image: nats:2-alpine
+    image: nats:2.15.3-alpine@sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a
     command: ["-js", "-sd", "/data", "-m", "8222"]
     volumes: [natsdata:/data]
     networks: [backend, outils-dev]
     ports: ["127.0.0.1:${LEPALIER_PORT_NATS:-4222}:4222", "127.0.0.1:${LEPALIER_PORT_NATS_SUIVI:-8222}:8222"]
     healthcheck: { test: ["CMD", "wget", "-qO-", "http://localhost:8222/healthz"], interval: 5s, timeout: 3s, retries: 20 }
   mailpit:
-    image: axllent/mailpit
+    image: axllent/mailpit:v1.34.1@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d
     networks: [egress-mail]
     ports: ["127.0.0.1:${LEPALIER_PORT_MAILPIT:-8025}:8025", "127.0.0.1:${LEPALIER_PORT_SMTP:-1025}:1025"]
 
@@ -103,7 +103,7 @@ services:
 
   # Frontal (ADR 0003) : TLS, auth_request vers identity, limites de débit, en-têtes d'identité réécrits
   nginx:
-    image: nginx:1.27-alpine@sha256:65645c7bb6a0661892a8b03b89d0743208a18dd2f3f17a54ef4b76fb8e2f2a10
+    image: nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
     environment:
       LEPALIER_WIREGUARD: "${LEPALIER_WIREGUARD:-10.8.0.0/24}"
       # limite de débit de /api/identity/auth/ (ADR 0006, N13) : valeur réelle, toujours écrite ici

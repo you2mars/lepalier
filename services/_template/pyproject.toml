@@ -26,6 +26,10 @@ test = [
   "ruff",
 ]
 
+[tool.uv]
+# même uv partout : poste, CI (setup-uv) et image app-base
+required-version = "==0.13.13"
+
 [tool.uv.sources]
 commun = { path = "../../libs/commun", editable = true }
 

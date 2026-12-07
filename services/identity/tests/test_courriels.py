@@ -212,7 +212,7 @@ def test_expediteur_smtp__mailpit__courriel_recu_tel_quel() -> None:
     from testcontainers.core.wait_strategies import LogMessageWaitStrategy
 
     conteneur = (
-        DockerContainer("axllent/mailpit")
+        DockerContainer("axllent/mailpit:v1.34.1")
         .with_exposed_ports(1025, 8025)
         .waiting_for(LogMessageWaitStrategy("accessible via"))
     )

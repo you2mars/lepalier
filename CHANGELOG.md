@@ -1,5 +1,19 @@
 # Changelog
 
+## [Non publié] — lot 0 bis « Espaces » (branche `lot/0bis-dependances`, tâche 0)
+
+### Sécurité
+- Images et outils en versions exactes (étape 0.2) : nginx 1.27.5 → 1.30.8 (branche 1.27 en fin de vie, dont CVE-2026-132779), postgres 16.15 → 16.16 (43 CVE), nats 2.15.0 → 2.15.3 (CVE-2026-111943), mailpit 1.31.4 → 1.34.1 (GHSA-v887-64wg-qqc9), Python 3.12.15 (bookworm) → 3.12.16 (trixie), Node 22.23.3 → 22.23.5, uv 0.12.23 → 0.13.13 imposé partout (`required-version`, CI) ; `make installer` ; `make images` construit les services sur l'app-base locale et non plus sur celle de GHCR.
+- GitHub Actions à leur dernière version majeure, épinglées par empreinte de commit (étape 0.3) : actions/checkout v4 → v7.0.1, astral-sh/setup-uv v3 → v10.4.2, actions/setup-node v4 → v7.2.0, docker/login-action v3 → v4.8.0, docker/build-push-action v6 → v7.4.0, actions/upload-artifact v4 → v7.0.2 ; plus aucune action sur Node 20.
+- Front, correctifs et mineures (étape 0.5a) : typescript-eslint 8.71.1 → 8.74.0, d'où minimatch 10.2.6 → 11.0.10 (GHSA-g3hv-75wg-m249, GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75, GHSA-cf2h-pxjq-68xw, GHSA-3924-r96c-gp9w) ; react et react-dom 19.3.1, vitest 5.1.2, @playwright/test 1.65.2 (image Playwright de l'essai de plateforme alignée), @axe-core/playwright 4.14.1, @vitejs/plugin-react 6.3.1, @testing-library/user-event 14.6.14, @types/react 19.3.3, @types/node 22.20.7, jsdom 30.1.3 ; `npm audit` à 0.
+- eslint 10 non adopté (étape 0.5b) : eslint-plugin-jsx-a11y 6.10.2 n'accepte pas encore eslint 10 ; dette inscrite au journal du lot 0 bis.
+
+### Modifié
+- Dépendances Python, correctifs et mineures (étape 0.4a, aucune faille connue) : alembic 1.20.1, anyio 4.16.0, argon2-cffi-bindings 26.2.0, coverage 7.18.0, hypothesis 6.170.29, mypy 2.4.1, nats-py 2.17.0, psycopg 3.3.9, pydantic 2.14.4 (pydantic-core 2.50.5), pydantic-settings 2.16.4, pytest 9.2.0, pytest-asyncio 1.5.0, pyyaml 6.0.4, sqlalchemy 2.1.10, uuid-utils 1.3.0, websockets 17.4 et dépendances indirectes.
+- FastAPI 0.142.2 → 0.165.2 et Starlette 1.7.0 → 1.10.0 (étape 0.4b) : plus d'avertissement de dépréciation d'`opentelemetry._logs` ; aucun changement cassant de ces versions ne touche notre code.
+- cryptography 50.0.2 → 51.0.1 dans identity (étape 0.4c) : notre usage (AES-GCM `encrypt`/`decrypt`) n'est pas touché ; les HMAC viennent de la bibliothèque standard.
+- uvicorn 0.54.0 → 0.55.0 (identity), httpx 0.28.1 → 0.29.0 et ruff 0.16.10 → 0.17.6 (étape 0.4d) : abandon de Python 3.10 seulement, aucune nouvelle remarque de ruff.
+
 ## [Non publié] — lot 0 « Plateforme » (branche `lot/0-front`, PR n° 8)
 
 ### Ajouté
